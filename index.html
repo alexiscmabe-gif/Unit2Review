@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 Review: Energy at Work</title>
+<style>
+:root{--bg:#f4f1ea;--card:#ffffff;--ink:#16213a;--muted:#5b6478;--line:#d9d3c5;--navy:#16213a;--gold:#d9a21b;--red:#b3202e;--good:#1f7a4a;--goodbg:#e3f3ea;--bad:#b3202e;--badbg:#fbe6e8;--chip:#efe9dc}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1626;--card:#18223a;--ink:#eef1f7;--muted:#a3adc2;--line:#2c3a5a;--navy:#0b1120;--chip:#22304f;--goodbg:#173a2a;--badbg:#3d1a20;--good:#5fd39a;--bad:#ff8a95}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.top{background:var(--navy);color:#fff;padding:18px 16px 16px;border-bottom:4px solid var(--gold)}
+.top .kicker{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.top h1{margin:2px 0 0;font-size:26px;line-height:1.2}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+h2{margin:0 0 10px;font-size:20px}
+p{margin:8px 0}
+.muted{color:var(--muted)}
+.btn{appearance:none;border:0;border-radius:10px;padding:13px 18px;font:inherit;font-weight:700;cursor:pointer;background:var(--navy);color:#fff;min-height:48px}
+@media (prefers-color-scheme:dark){.btn{background:var(--gold);color:#16213a}}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.secs label{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer;background:var(--chip)}
+.secs input{width:22px;height:22px;accent-color:var(--red)}
+.secs .ct{margin-left:auto;color:var(--muted);font-size:14px}
+.bar{height:8px;background:var(--chip);border-radius:6px;overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--gold);width:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--chip);color:var(--muted);padding:3px 9px;border-radius:20px}
+.qtext{font-size:20px;font-weight:600;margin:12px 0 14px;line-height:1.4}
+.opt{display:block;width:100%;text-align:left;margin:9px 0;padding:14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-height:52px}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.num{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.num input{font:inherit;font-size:20px;padding:12px;width:190px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.num .unit{font-weight:700;font-size:20px}
+.fb{border-radius:10px;padding:14px;margin-top:14px}
+.fb.right{background:var(--goodbg);border-left:5px solid var(--good)}
+.fb.wrong{background:var(--badbg);border-left:5px solid var(--bad)}
+.fb b{display:block;margin-bottom:4px}
+.big{font-size:52px;font-weight:800;line-height:1;margin:6px 0}
+.res{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.res:first-child{border-top:0}
+.res .nm{flex:1;font-weight:700}
+.res .pc{font-weight:800;font-size:20px;min-width:62px;text-align:right}
+.res .note{font-size:14px;color:var(--muted)}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.miss{border-top:1px solid var(--line);padding:12px 0}
+.miss:first-child{border-top:0}
+.miss .you{color:var(--bad)}
+.miss .ans{color:var(--good);font-weight:700}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="top"><div class="kicker">Physical Science &middot; Unit 2 Test Review</div><h1>Energy at Work</h1></div>
+<div class="wrap" id="app"></div>
+<script>
+const SECTIONS = {
+  work: "Work",
+  power: "Power",
+  energy: "Energy & Transformations",
+  eq: "KE & GPE Equations",
+  res: "Nonrenewable Resources (Gallery Walk)",
+  ren: "Renewable Resources (Jigsaw)"
+};
+const Q = [
+// ---------- WORK ----------
+{s:"work",t:"mc",q:"In science, work is done when...",o:["a force moves an object over a distance","you push on an object as hard as you can","you exert effort for a long time","an object stays perfectly balanced"],a:0,e:"Work needs a force AND motion. If the object doesn't move, no work is done, no matter how hard you push or how long."},
+{s:"work",t:"mc",q:"Which of these is NOT an example of work?",o:["Kicking a soccer ball","Lifting a box onto a shelf","Pushing on a wall that doesn't move","Pushing a shopping cart across a parking lot"],a:2,e:"The wall never moves, so no work is done on it. Condition 1: the object must move."},
+{s:"work",t:"mc",q:"Work is measured in which unit?",o:["Newtons (N)","Joules (J)","Watts (W)","Meters per second (m/s)"],a:1,e:"Work is measured in joules. Newtons measure force and watts measure power."},
+{s:"work",t:"mc",q:"A waiter carries a tray across a room, holding it at the same height the whole time. How much work does he do on the tray?",o:["None, because the upward force is not in the direction the tray moves","A lot, because the tray is heavy","Some, because his arms get tired","It depends on how fast he walks"],a:0,e:"His hands push UP, but the tray moves SIDEWAYS. Condition 2: the force must be in the direction of motion, so no work is done on the tray."},
+{s:"work",t:"mc",q:"You push a book 0.5 m across a table. Then it slides another 2 m on its own. Which distance do you use to calculate the work you did?",o:["2.5 m","2 m","0.5 m","1.25 m"],a:2,e:"Only the distance the object moves while YOU are pushing counts. The sliding happens after your force stops."},
+{s:"work",t:"mc",q:"To lift an object straight up, the force you need is equal to the object's...",o:["mass","speed","height","weight"],a:3,e:"You have to pull up with a force equal to the object's weight. That's why work to lift something = weight × height."},
+{s:"work",t:"mc",q:"In the drag station, the same box was pulled the same distance on smooth plastic and on felt. The felt bottom took more work. Why?",o:["The felt bottom made the box move farther","The felt bottom created more friction, so more force was needed","The felt bottom made the box lighter","The felt bottom changed the box's mass"],a:1,e:"Same distance, but more friction means more force. More force × the same distance = more work."},
+{s:"work",t:"num",q:"A student pushes a desk 4 m with a force of 50 N. How much work does the student do?",u:"J",a:200,e:"W = F × d = 50 × 4 = 200 J"},
+{s:"work",t:"num",q:"A worker does 450 J of work pushing a crate 9 m. How much force did the worker use?",u:"N",a:50,e:"450 = F × 9, so F = 450 ÷ 9 = 50 N"},
+{s:"work",t:"num",q:"A dog does 300 J of work pulling a sled with a force of 60 N. How far did it pull the sled?",u:"m",a:5,e:"300 = 60 × d, so d = 300 ÷ 60 = 5 m"},
+{s:"work",t:"num",q:"A student pushes a cart 250 cm with a force of 40 N. How much work does the student do?",u:"J",a:100,e:"Convert first: 250 cm = 2.5 m. W = 40 × 2.5 = 100 J. (If you got 10,000 J, you forgot to convert to meters.)"},
+// ---------- POWER ----------
+{s:"power",t:"mc",q:"Power is...",o:["the total amount of work done","the rate at which work is done","the force needed to move an object","the energy stored in an object"],a:1,e:"Power is how FAST work is done. Same work in less time = more power."},
+{s:"power",t:"mc",q:"Power is measured in which unit?",o:["Joules (J)","Newtons (N)","Watts (W)","Kilograms (kg)"],a:2,e:"Power is measured in watts. 1 watt = 1 joule of work every second."},
+{s:"power",t:"mc",q:"Two students climb the same stairs. Student A takes 4 s and Student B takes 8 s. They weigh the same. Which statement is true?",o:["Student A did more work","Student B used more power","They did the same work, but Student A used more power","They did the same work and used the same power"],a:2,e:"Same weight, same stairs = same work. Student A did it faster, so Student A used more power."},
+{s:"power",t:"mc",q:"One watt is equal to...",o:["one joule per second","one newton per meter","one joule per meter","one newton per second"],a:0,e:"P = W ÷ t, so the unit is joules ÷ seconds. 1 J/s = 1 W."},
+{s:"power",t:"mc",q:"James Watt came up with the idea of horsepower so that people could...",o:["measure how heavy a horse is","compare his steam engines to the power of a work horse","calculate how far a horse can travel","measure the speed of a steam train"],a:1,e:"Watt wanted customers to compare his steam engines to something familiar: horses. 1 horsepower = 746 W."},
+{s:"power",t:"num",q:"A weightlifter does 2,400 J of work in 8 s. How much power does he use?",u:"W",a:300,e:"P = W ÷ t = 2,400 ÷ 8 = 300 W"},
+{s:"power",t:"num",q:"A 100 W lightbulb is left on for 3 minutes. How much energy does it use?",u:"J",a:18000,e:"Convert first: 3 min = 180 s. 100 = W ÷ 180, so W = 100 × 180 = 18,000 J. (If you got 300 J, you forgot to convert to seconds.)"},
+{s:"power",t:"num",q:"A 500 W motor does 15,000 J of work. How long does it take?",u:"s",a:30,e:"500 = 15,000 ÷ t, so t = 15,000 ÷ 500 = 30 s"},
+{s:"power",t:"num",q:"A girl lifts a 40 N box 2 m onto a shelf in 4 s. How much power does she use?",u:"W",a:20,e:"Two steps. Work: W = 40 × 2 = 80 J. Power: P = 80 ÷ 4 = 20 W"},
+// ---------- ENERGY & TRANSFORMATIONS ----------
+{s:"energy",t:"mc",q:"Energy is best defined as...",o:["the ability to cause change","a force applied over a distance","the rate at which work is done","the speed of an object"],a:0,e:"Energy is the ability to cause change. A force over a distance is work, and rate of work is power."},
+{s:"energy",t:"mc",q:"Kinetic energy depends on an object's...",o:["height and weight","mass and speed","temperature and mass","height and speed"],a:1,e:"Kinetic energy is energy of motion, so it depends on mass and speed. Height matters for gravitational potential energy."},
+{s:"energy",t:"mc",q:"A stretched rubber band has which type of energy?",o:["Kinetic energy","Chemical potential energy","Elastic potential energy","Nuclear energy"],a:2,e:"Energy stored when something is stretched or compressed is elastic potential energy."},
+{s:"energy",t:"mc",q:"The energy stored in food and gasoline is...",o:["thermal energy","chemical potential energy","radiant energy","gravitational potential energy"],a:1,e:"Food and fuels store chemical potential energy in the bonds between their atoms."},
+{s:"energy",t:"mc",q:"Which form of energy is carried by electromagnetic waves, like light?",o:["Sound energy","Electric energy","Radiant energy","Thermal energy"],a:2,e:"Radiant energy is carried by electromagnetic waves, including light and microwaves."},
+{s:"energy",t:"mc",q:"Thermal energy comes from...",o:["the motion of the particles that make up an object","an electric current","the nucleus of an atom","an object's height above the ground"],a:0,e:"Thermal energy is energy due to the motion of particles. Faster particles = more thermal energy."},
+{s:"energy",t:"mc",q:"What is the energy transformation when you make popcorn in a microwave?",o:["Chemical → electric → sound","Electric → radiant → thermal","Radiant → electric → thermal","Thermal → radiant → electric"],a:1,e:"The outlet supplies electric energy, the microwave turns it into radiant energy (microwaves), and the kernels absorb it as thermal energy."},
+{s:"energy",t:"mc",q:"A ball is tossed straight up. At the very top of its path, it has...",o:["the most kinetic energy and the least potential energy","the most potential energy and the least kinetic energy","equal kinetic and potential energy","no energy at all"],a:1,e:"At the top, the ball is highest (most PE) and slowest (least KE). At your hand, it has the most KE."},
+{s:"energy",t:"mc",q:"The law of conservation of energy says that energy...",o:["is always lost as heat","can be created by machines","cannot be created or destroyed, only transformed or transferred","decreases every time it changes form"],a:2,e:"Energy can change form or move, but the total amount never changes."},
+{s:"energy",t:"mc",q:"When you squeeze bike brakes, friction transforms...",o:["thermal energy into mechanical energy","mechanical energy into thermal energy","chemical energy into electric energy","radiant energy into sound energy"],a:1,e:"Friction turns the bike's mechanical energy into thermal energy. That's why the brakes get warm."},
+{s:"energy",t:"mc",q:"Waste energy is...",o:["energy that is destroyed","thermal energy released during an energy change that can't be used","energy stored in garbage","energy that is created by friction"],a:1,e:"Whenever energy changes form, some thermal energy is released that can't be used. A hot lightbulb is an example."},
+{s:"energy",t:"mc",q:"What is the energy transformation in a flashlight?",o:["Chemical → electric → radiant","Electric → chemical → radiant","Radiant → electric → chemical","Thermal → electric → radiant"],a:0,e:"The batteries store chemical energy, which becomes electric energy in the wires, then radiant energy (light) from the bulb."},
+{s:"energy",t:"mc",q:"How are work and energy connected?",o:["Work destroys energy","Work transfers energy","Work and energy are unrelated","Energy is the rate of work"],a:1,e:"Doing work on an object transfers energy to it. Both are measured in joules."},
+// ---------- KE & GPE ----------
+{s:"eq",t:"mc",q:"A book is moved from a shelf 1 m high to a shelf 2 m high. What happens to its gravitational potential energy?",o:["It stays the same","It is cut in half","It doubles","It becomes zero"],a:2,e:"GPE = m × g × h. Doubling the height doubles the GPE."},
+{s:"eq",t:"mc",q:"The acceleration due to gravity on the Moon is about 1.6 m/s². Compared to Earth, the same rock at the same height on the Moon has...",o:["more GPE","less GPE","the same GPE","no GPE"],a:1,e:"GPE = m × g × h. The Moon's g (1.6) is much smaller than Earth's (9.8), so GPE is smaller."},
+{s:"eq",t:"mc",q:"In GPE = m × g × h, the part m × g is equal to the object's...",o:["weight","speed","kinetic energy","height"],a:0,e:"Mass × gravity = weight (in newtons). So GPE = weight × height, the same as the work it takes to lift the object."},
+{s:"eq",t:"num",q:"A 40 kg student runs at 5 m/s. How much kinetic energy does the student have?",u:"J",a:500,e:"KE = ½ × 40 × (5)² = ½ × 40 × 25 = 500 J"},
+{s:"eq",t:"num",q:"A scooter moving at 6 m/s has 540 J of kinetic energy. What is its mass?",u:"kg",a:30,e:"540 = ½ × m × (6)² → 540 = 18 × m → m = 30 kg"},
+{s:"eq",t:"num",q:"A 2 kg ball has 100 J of kinetic energy. How fast is it moving?",u:"m/s",a:10,e:"100 = ½ × 2 × v² → 100 = v² → v = √100 = 10 m/s"},
+{s:"eq",t:"num",q:"A 0.5 kg soccer ball is kicked at 12 m/s. How much kinetic energy does it have?",u:"J",a:36,e:"KE = ½ × 0.5 × (12)² = ½ × 0.5 × 144 = 36 J. (Square the speed first!)"},
+{s:"eq",t:"num",q:"A 5 kg box sits on a platform 4 m high. How much gravitational potential energy does it have?",u:"J",a:196,e:"GPE = 5 × 9.8 × 4 = 196 J"},
+{s:"eq",t:"num",q:"A backpack on a shelf 2 m high has 117.6 J of gravitational potential energy. What is its mass?",u:"kg",a:6,e:"117.6 = m × 9.8 × 2 → 117.6 = 19.6 × m → m = 6 kg"},
+{s:"eq",t:"num",q:"A 3 kg cat has 88.2 J of gravitational potential energy. How high is the cat?",u:"m",a:3,e:"88.2 = 3 × 9.8 × h → 88.2 = 29.4 × h → h = 3 m"},
+{s:"eq",t:"num",q:"An astronaut on the Moon lifts a 20 kg rock 3 m. The rock now has 96 J of GPE. What is the acceleration due to gravity on the Moon?",u:"m/s²",a:1.6,e:"96 = 20 × g × 3 → 96 = 60 × g → g = 1.6 m/s²"},
+{s:"eq",t:"num",q:"A crate that weighs 150 N sits on a shelf 2 m high. How much gravitational potential energy does it have?",u:"J",a:300,e:"The weight (150 N) is already m × g, so GPE = 150 × 2 = 300 J"},
+{s:"eq",t:"num",q:"A 1 kg ball is dropped from 10 m. Ignoring air resistance, how much kinetic energy does it have just before it hits the ground?",u:"J",a:98,e:"At the top: GPE = 1 × 9.8 × 10 = 98 J. As it falls, all that GPE transforms into KE (conservation of energy), so KE = 98 J."},
+{s:"eq",t:"num",q:"A 60 kg student climbs stairs 3 m high in 6 s. How much power does the student use?",u:"W",a:294,e:"Force = weight = 60 × 9.8 = 588 N. Work = 588 × 3 = 1,764 J. Power = 1,764 ÷ 6 = 294 W"},
+// ---------- RESOURCES ----------
+{s:"res",t:"mc",q:"A nonrenewable energy resource is one that...",o:["is replaced as fast as it is used","is used faster than it can be replaced in nature","can never be used up","comes directly from the Sun"],a:1,e:"Nonrenewable resources, like fossil fuels and uranium, are available in limited amounts or used faster than nature replaces them."},
+{s:"ren",t:"mc",q:"Which of these is an inexhaustible energy resource?",o:["Coal","Natural gas","Uranium","Solar energy"],a:3,e:"Solar and wind energy can't be used up. Coal, natural gas, and uranium are nonrenewable."},
+{s:"res",t:"mc",q:"What was the number one source of electricity in the United States in 2025?",o:["Coal","Nuclear","Natural gas","Wind"],a:2,e:"Natural gas made about 41% of U.S. electricity in 2025, followed by nuclear (about 18%) and coal (about 17%)."},
+{s:"res",t:"mc",q:"About how much of Florida's electricity comes from natural gas?",o:["About 10%","About 25%","About 50%","About 75%"],a:3,e:"Natural gas fuels about 75% of Florida's electricity, much more than the national average."},
+{s:"res",t:"mc",q:"Why does burning fossil fuels contribute to climate change?",o:["It releases carbon dioxide, which traps heat in the atmosphere","It uses up oxygen in the air","It releases radioactive waste","It cools the oceans"],a:0,e:"Burning coal, oil, and natural gas releases carbon dioxide, a greenhouse gas that traps heat."},
+{s:"res",t:"mc",q:"Which fossil fuel produces the most air pollution when burned?",o:["Natural gas","Coal","Petroleum","They all produce the same amount"],a:1,e:"Coal produces more air pollution than any other fossil fuel. Natural gas produces the least."},
+{s:"res",t:"mc",q:"Most petroleum in the U.S. is used for...",o:["making electricity","fuel for cars, trucks, and planes","heating swimming pools","making solar panels"],a:1,e:"Petroleum makes less than 1% of U.S. electricity. Most of it becomes gasoline, diesel, and jet fuel."},
+{s:"res",t:"mc",q:"In a nuclear power plant, energy is released by...",o:["burning uranium","splitting the nuclei of uranium atoms","joining hydrogen atoms in the Sun","spinning a turbine with wind"],a:1,e:"Splitting uranium nuclei releases thermal energy, which boils water into steam to spin a turbine."},
+{s:"res",t:"mc",q:"The giant cooling towers at a nuclear power plant release...",o:["radioactive smoke","carbon dioxide","water vapor","natural gas"],a:2,e:"Cooling towers release water vapor, which is the same thing as a cloud, not smoke."},
+{s:"res",t:"mc",q:"Where is most used nuclear fuel in the United States stored right now?",o:["At the power plants where it was made","Deep inside Yucca Mountain","In the ocean","It is all recycled"],a:0,e:"It stays at the power plants, first in pools of water and then in steel-and-concrete dry casks. The U.S. has no permanent storage site."},
+{s:"res",t:"mc",q:"Which is a major disadvantage of nuclear power?",o:["It releases large amounts of carbon dioxide","It only works when the wind blows","It produces radioactive waste that is hard to store","It causes acid rain"],a:2,e:"Nuclear plants don't release carbon dioxide while running, but their used fuel stays radioactive for thousands of years."},
+{s:"ren",t:"mc",q:"A renewable energy resource is one that...",o:["can be replaced as fast as or faster than it is used","can never be used up, no matter how much we use","formed from plants and animals millions of years ago","releases energy by splitting atoms"],a:0,e:"Renewable means it's replaced about as fast as we use it. A resource that can never be used up, like the Sun, is inexhaustible."},
+{s:"ren",t:"mc",q:"Which renewable resource makes electricity with NO turbine and no moving parts?",o:["Hydroelectric","Wind","Solar","Geothermal"],a:2,e:"In a solar cell, sunlight (photons) knocks electrons loose and makes a current directly. Every other power plant in this unit spins a turbine."},
+{s:"ren",t:"mc",q:"A hydroelectric plant makes electricity when...",o:["water stored behind a dam flows down and spins a turbine","sunlight heats water in a dam","steam from underground spins a turbine","wind pushes water through pipes"],a:0,e:"Water behind a dam has potential energy. As it falls, it becomes kinetic energy that spins a turbine connected to a generator."},
+{s:"ren",t:"mc",q:"Inside a wind turbine, what job do the gears do?",o:["They slow the blades down so they don't break","They speed up the rotation so the generator can make electricity","They turn the blades to face the Sun","They store energy for when the wind stops"],a:1,e:"The blades turn slowly, so gears speed the shaft up to about 1,800 turns a minute, fast enough for the generator."},
+{s:"ren",t:"mc",q:"Geothermal power plants get their energy from...",o:["heat deep inside Earth that turns underground water into steam","sunlight warming the ground","ocean tides","burning plant material"],a:0,e:"Heat in Earth's crust turns underground water into steam, and the steam spins a turbine."},
+{s:"ren",t:"mc",q:"Which is a disadvantage of hydroelectric power?",o:["It releases a lot of carbon dioxide","Dams can damage wildlife habitats, and droughts can shut it down","It only works at night","It produces radioactive waste"],a:1,e:"Hydro doesn't pollute, but dams change rivers and harm habitats, and less water means less electricity."},
+{s:"ren",t:"mc",q:"Which advantage does geothermal power have over solar and wind?",o:["It works in every state","It makes electricity day and night in any weather","It needs no turbine","It is the cheapest to build everywhere"],a:1,e:"Underground heat is always there, so geothermal runs all day and night. Solar needs sunlight and wind needs wind."},
+{s:"ren",t:"mc",q:"In the jigsaw, which renewable resource was the best fit for Miami?",o:["Hydroelectric","Wind","Solar","Geothermal"],a:2,e:"Florida gets lots of sunlight and is third in the U.S. for solar. Batteries can store energy for nighttime, like at Babcock Ranch."},
+{s:"ren",t:"mc",q:"Why wouldn't a hydroelectric plant work well in Miami?",o:["Miami's water is too salty","Florida is too flat to have the big drops a dam needs","Dams don't work in warm weather","Hurricanes would blow the dam away"],a:1,e:"Hydro needs water falling from higher ground. Florida is very flat, and its only dam is on the Georgia border."},
+{s:"ren",t:"mc",q:"Why would a wind farm be a poor choice for Miami?",o:["Florida has the slowest average wind in the U.S., and hurricanes can damage turbines","Wind turbines don't work near the ocean","Wind turbines need volcanoes nearby","Wind turbines only work in cold places"],a:0,e:"Florida's average wind speed is the slowest in the country, and turbines are at risk in hurricanes."},
+{s:"ren",t:"mc",q:"Why won't geothermal power work in Florida?",o:["Florida has no underground water","Florida has no volcanoes, and its hot springs only reach about 87\u00b0F","Florida is too far north","Geothermal plants are illegal in Florida"],a:1,e:"Geothermal plants need very hot underground water and steam, which are found mostly out west. Florida's hot springs are only about 87\u00b0F."},
+{s:"ren",t:"mc",q:"Solar power's biggest problem is that it makes no electricity at night. What is one way to fix this?",o:["Store extra energy in batteries during the day","Build the panels taller","Paint the panels black","Use the panels only in winter"],a:0,e:"Batteries charged during the day can supply power at night. Babcock Ranch in Florida does this."},
+{s:"res",t:"mc",q:"Which nuclear accident was the worst in history, with a reactor explosion that spread radiation across Europe?",o:["Three Mile Island (1979)","Chernobyl (1986)","Fukushima (2011)","Turkey Point (1992)"],a:1,e:"At Chernobyl, a badly run safety test caused a reactor to explode and burn. An area around the plant is still closed to people today."},
+{s:"res",t:"mc",q:"What caused the meltdowns at Fukushima in 2011?",o:["A stuck valve and confused workers","An earthquake and tsunami knocked out power to the cooling systems","A badly run safety test","A plane crashed into the plant"],a:1,e:"A huge earthquake and tsunami knocked out power, the reactors couldn't stay cool, and three of them melted down."},
+{s:"res",t:"mc",q:"The NRC and Three Mile Island Alert describe the health effects of the 1979 accident very differently. What is the best explanation?",o:["One of them is reading the wrong date","Each group has its own point of view: one regulates nuclear power, and the other has opposed the plant for decades","The accident happened twice","They are describing two different power plants"],a:1,e:"When sources disagree, look at who wrote them and why. Checking a source's point of view helps you decide what to trust."},
+{s:"res",t:"mc",q:"Microsoft made a deal to restart a reactor at Three Mile Island in order to...",o:["power its AI data centers","build electric cars","store nuclear waste","test new video games"],a:0,e:"Data centers use huge amounts of electricity, and tech companies want reliable power that doesn't release carbon dioxide."}
+];
+var app=document.getElementById('app');
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function fmt(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:3});}
+Q.forEach(function(q,i){q.id=i;});
+var state={pool:[],i:0,results:{},answered:false,missed:[]};
+
+function home(){
+  var counts={};Q.forEach(function(q){counts[q.s]=(counts[q.s]||0)+1;});
+  var h='<div class="card"><h2>How it works</h2><p>Answer each question to see if you got it right and why. Math answers are typed as numbers only; the unit is shown next to the box. At the end you\'ll see your score for each section, so you know what to study.</p></div>';
+  h+='<div class="card"><h2>Pick your sections</h2><div class="secs">';
+  Object.keys(SECTIONS).forEach(function(k){h+='<label><input type="checkbox" value="'+k+'" checked> '+SECTIONS[k]+'<span class="ct">'+counts[k]+' questions</span></label>';});
+  h+='</div><div class="row" style="margin-top:14px"><button class="btn" id="go">Start review</button></div></div>';
+  app.innerHTML=h;
+  document.getElementById('go').onclick=function(){
+    var picked=[].slice.call(app.querySelectorAll('.secs input:checked')).map(function(x){return x.value;});
+    if(!picked.length){alert('Pick at least one section.');return;}
+    start(shuffle(Q.filter(function(q){return picked.indexOf(q.s)>-1;})));
+  };
+}
+
+function start(pool){state={pool:pool,i:0,results:{},answered:false};show();window.scrollTo(0,0);}
+
+function show(){
+  var q=state.pool[state.i];state.answered=false;
+  var pct=Math.round(state.i/state.pool.length*100);
+  var h='<div class="card"><div class="row" style="justify-content:space-between"><span class="tag">'+SECTIONS[q.s]+'</span><span class="muted">Question '+(state.i+1)+' of '+state.pool.length+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div>';
+  h+='<div class="qtext">'+esc(q.q)+'</div>';
+  if(q.t==='mc'){
+    q._order=shuffle(q.o.map(function(_,k){return k;}));
+    q._order.forEach(function(k){h+='<button class="opt" data-k="'+k+'">'+esc(q.o[k])+'</button>';});
+  } else {
+    h+='<div class="num"><input id="ans" type="text" inputmode="decimal" autocomplete="off" placeholder="Your answer"><span class="unit">'+esc(q.u)+'</span><button class="btn" id="check">Check</button></div><p class="muted" style="font-size:14px">Use g = 9.8 m/s&sup2; on Earth. Round to one decimal place if needed.</p>';
+  }
+  h+='<div id="fb"></div><div class="row" style="margin-top:14px;justify-content:space-between"><button class="btn ghost" id="quit">End early</button><button class="btn hide" id="next">Next</button></div></div>';
+  app.innerHTML=h;
+  if(q.t==='mc'){[].forEach.call(app.querySelectorAll('.opt'),function(b){b.onclick=function(){answerMC(q,+b.getAttribute('data-k'));};});}
+  else{var inp=document.getElementById('ans');inp.focus();document.getElementById('check').onclick=function(){answerNum(q,inp.value);};inp.onkeydown=function(e){if(e.key==='Enter'){if(state.answered)next();else answerNum(q,inp.value);}};}
+  document.getElementById('next').onclick=next;
+  document.getElementById('quit').onclick=function(){if(confirm('End now and see your results so far?'))finish();};
+}
+
+function record(q,ok,yours){state.results[q.id]={ok:ok,yours:yours};state.answered=true;document.getElementById('next').classList.remove('hide');document.getElementById('next').textContent=state.i===state.pool.length-1?'See results':'Next';}
+
+function answerMC(q,k){
+  if(state.answered)return;
+  var ok=k===q.a;
+  [].forEach.call(app.querySelectorAll('.opt'),function(b){var bk=+b.getAttribute('data-k');b.disabled=true;if(bk===q.a)b.classList.add('right');else if(bk===k)b.classList.add('wrong');});
+  document.getElementById('fb').innerHTML='<div class="fb '+(ok?'right':'wrong')+'"><b>'+(ok?'Correct!':'Not quite.')+'</b>'+esc(q.e)+'</div>';
+  record(q,ok,q.o[k]);
+}
+
+function parseNum(s){s=String(s).trim().replace(/,/g,'').replace(/[^0-9.\-]/g,'');if(s===''||s==='-'||s==='.')return NaN;return parseFloat(s);}
+function answerNum(q,raw){
+  if(state.answered)return;
+  var v=parseNum(raw);
+  if(isNaN(v)){document.getElementById('fb').innerHTML='<div class="fb wrong"><b>Type a number first.</b>Just the number, like 250. The unit is already there for you.</div>';return;}
+  var tol=Math.max(Math.abs(q.a)*0.01,0.06);
+  var ok=Math.abs(v-q.a)<=tol;
+  document.getElementById('ans').disabled=true;document.getElementById('check').disabled=true;
+  document.getElementById('fb').innerHTML='<div class="fb '+(ok?'right':'wrong')+'"><b>'+(ok?'Correct!':'Not quite. The answer is '+fmt(q.a)+' '+esc(q.u)+'.')+'</b>'+esc(q.e)+'</div>';
+  record(q,ok,fmt(v)+' '+q.u);
+  document.getElementById('next').focus();
+}
+
+function next(){if(state.i<state.pool.length-1){state.i++;show();window.scrollTo(0,0);}else finish();}
+
+function finish(){
+  var done=state.pool.filter(function(q){return state.results[q.id];});
+  if(!done.length){home();return;}
+  var right=done.filter(function(q){return state.results[q.id].ok;}).length;
+  var overall=Math.round(right/done.length*100);
+  var h='<div class="card"><h2>Your results</h2><div class="big">'+overall+'%</div><p class="muted">'+right+' of '+done.length+' correct</p></div>';
+  h+='<div class="card"><h2>By section</h2>';
+  Object.keys(SECTIONS).forEach(function(k){
+    var qs=done.filter(function(q){return q.s===k;});if(!qs.length)return;
+    var r=qs.filter(function(q){return state.results[q.id].ok;}).length;var p=Math.round(r/qs.length*100);
+    var col=p>=80?'var(--good)':(p>=60?'var(--gold)':'var(--bad)');
+    var note=p>=80?'You\'ve got this.':(p>=60?'Almost there. Review your notes for this one.':'Study this section first.');
+    h+='<div class="res"><span class="dot" style="background:'+col+'"></span><div class="nm">'+SECTIONS[k]+'<div class="note">'+note+' ('+r+'/'+qs.length+')</div></div><div class="pc" style="color:'+col+'">'+p+'%</div></div>';
+  });
+  h+='</div>';
+  var missed=done.filter(function(q){return !state.results[q.id].ok;});
+  if(missed.length){
+    h+='<div class="card"><h2>Questions you missed</h2>';
+    missed.forEach(function(q){var correct=q.t==='mc'?q.o[q.a]:fmt(q.a)+' '+q.u;h+='<div class="miss"><span class="tag">'+SECTIONS[q.s]+'</span><p><b>'+esc(q.q)+'</b></p><p class="you">Your answer: '+esc(state.results[q.id].yours)+'</p><p class="ans">Correct answer: '+esc(correct)+'</p><p class="muted">'+esc(q.e)+'</p></div>';});
+    h+='</div>';
+  }
+  h+='<div class="row" style="margin:6px 0 30px">'+(missed.length?'<button class="btn" id="retry">Redo the '+missed.length+' I missed</button>':'')+'<button class="btn ghost" id="again">Start over</button></div>';
+  app.innerHTML=h;window.scrollTo(0,0);
+  if(missed.length)document.getElementById('retry').onclick=function(){start(shuffle(missed));};
+  document.getElementById('again').onclick=home;
+}
+home();
+</script></body></html>
